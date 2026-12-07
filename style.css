@@ -1,0 +1,272 @@
+/* Countdown Timer
+   Developed by ABORISADE ADEYINK MAXWELL - 240404010062
+   VIRTUAL PROGRAMMING ENVIRONMENT - GROUP 6 */
+
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --primary: #22d3ee;
+  --primary-dark: #06b6d4;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #334155;
+  --danger: #f43f5e;
+  --warning: #f59e0b;
+  --success: #10b981;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  background: radial-gradient(circle at top, #1e3a5f, var(--bg) 60%);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 16px 24px;
+}
+
+.app {
+  width: 100%;
+  max-width: 440px;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 28px 24px 24px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  font-size: 1.7rem;
+  color: var(--primary);
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* Display */
+.display {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  margin: 0 auto 22px;
+}
+
+.ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring circle {
+  fill: none;
+  stroke-width: 10;
+}
+
+.ring-bg {
+  stroke: var(--border);
+}
+
+.ring-progress {
+  stroke: var(--primary);
+  stroke-linecap: round;
+  stroke-dasharray: 565.49;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.25s linear, stroke 0.3s;
+}
+
+.ring-progress.warning {
+  stroke: var(--warning);
+}
+
+.ring-progress.danger {
+  stroke: var(--danger);
+}
+
+.time-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.time {
+  font-size: 2.3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+}
+
+.status {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.display.finished .time {
+  color: var(--danger);
+  animation: blink 0.8s step-start infinite;
+}
+
+/* Inputs */
+.inputs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.inputs label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.inputs input {
+  width: 100%;
+  padding: 10px 6px;
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.inputs input:focus {
+  border-color: var(--primary);
+}
+
+.inputs input:disabled {
+  opacity: 0.5;
+}
+
+/* Presets */
+.presets {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.preset-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.preset-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.preset-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  flex: 1;
+  border: none;
+  padding: 12px 0;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, opacity 0.2s;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-start {
+  background: var(--primary);
+  color: #0f172a;
+}
+
+.btn-start:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+.btn-pause {
+  background: var(--warning);
+  color: #0f172a;
+}
+
+.btn-reset {
+  background: var(--border);
+  color: var(--text);
+}
+
+.btn-reset:hover {
+  background: #475569;
+}
+
+.credit {
+  margin-top: 20px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding-top: 20px;
+  }
+  .app {
+    padding: 22px 16px 20px;
+  }
+  .display {
+    width: 210px;
+    height: 210px;
+  }
+  .time {
+    font-size: 2rem;
+  }
+}

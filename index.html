@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="ABORISADE ADEYINK MAXWELL (240404010062) - Virtual Programming Environment, Group 6">
+  <title>Countdown Timer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Countdown Timer</h1>
+      <p class="subtitle">Set the time. Start the clock.</p>
+    </header>
+
+    <section class="display" aria-live="off">
+      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+        <circle class="ring-bg" cx="100" cy="100" r="90"></circle>
+        <circle id="ring-progress" class="ring-progress" cx="100" cy="100" r="90"></circle>
+      </svg>
+      <div class="time-wrap">
+        <div id="time-display" class="time">00:00:00</div>
+        <div id="status" class="status">Ready</div>
+      </div>
+    </section>
+
+    <form id="timer-form" class="inputs" autocomplete="off">
+      <label>
+        <span>Hours</span>
+        <input type="number" id="hours" min="0" max="99" value="0" inputmode="numeric">
+      </label>
+      <label>
+        <span>Minutes</span>
+        <input type="number" id="minutes" min="0" max="59" value="5" inputmode="numeric">
+      </label>
+      <label>
+        <span>Seconds</span>
+        <input type="number" id="seconds" min="0" max="59" value="0" inputmode="numeric">
+      </label>
+    </form>
+
+    <div class="presets" role="group" aria-label="Quick presets">
+      <button type="button" class="preset-btn" data-seconds="60">1 min</button>
+      <button type="button" class="preset-btn" data-seconds="300">5 min</button>
+      <button type="button" class="preset-btn" data-seconds="600">10 min</button>
+      <button type="button" class="preset-btn" data-seconds="1500">25 min</button>
+    </div>
+
+    <div class="controls">
+      <button id="start-btn" type="button" class="btn btn-start">Start</button>
+      <button id="pause-btn" type="button" class="btn btn-pause" disabled>Pause</button>
+      <button id="reset-btn" type="button" class="btn btn-reset">Reset</button>
+    </div>
+  </main>
+
+  <p class="credit">
+    Developed by ABORISADE ADEYINK MAXWELL &middot; 240404010062<br>
+    VIRTUAL PROGRAMMING ENVIRONMENT &middot; GROUP 6
+  </p>
+
+  <script src="script.js"></script>
+</body>
+</html>
